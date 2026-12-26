@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://newrawworldmanga.github.io/sitemap.xml
+Sitemap: https://rawworldmanga.github.io/sitemap.xml
