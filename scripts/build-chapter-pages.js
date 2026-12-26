@@ -6,7 +6,7 @@ const readJson=(p)=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const esc=(s)=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const imageUrl=(u)=>{
   u=String(u||'');
-  return /^https?:\/\//i.test(u)?u:'https://newrawworldmanga.github.io/'+u.replace(/^\/+/, '');
+  return /^https?:\/\//i.test(u)?u:'https://rawworldmanga.github.io/'+u.replace(/^\/+/, '');
 };
 
 const sources=[
@@ -24,31 +24,31 @@ fs.rmSync(path.join(root,'chapters'),{recursive:true,force:true});
 for(const c of chapters){
   const slug=String(c.slug).trim();
   const title=String(c.title||('Chapter '+(c.number??''))).trim();
-  const canonical='https://newrawworldmanga.github.io/chapter.html?slug='+encodeURIComponent(slug);
+  const canonical='https://rawworldmanga.github.io/chapter.html?slug='+encodeURIComponent(slug);
   const imgs=(Array.isArray(c.pages)?c.pages:[]).map(p=>typeof p==='string'?p:(p?.url||p?.path||p?.src||'')).filter(Boolean);
   const body=imgs.length
     ? imgs.map((u,i)=>'<img class="page" src="'+esc(imageUrl(u))+'" alt="'+esc(title)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"><div class="ad-slot" data-ad-slot="after-page-'+(i+1)+'">Advertisement</div>').join('')
-    : '<div class="coming"><h1>'+esc(title)+'</h1><p>Chapter information is available on NewRawWorldManga.</p></div>';
+    : '<div class="coming"><h1>'+esc(title)+'</h1><p>Chapter information is available on RawWorldManga.</p></div>';
   const firstImage=imgs.length?imageUrl(imgs[0]):'';
-  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="canonical" href="'+canonical+'"><title>'+esc(title)+' | NewRawWorldManga</title><meta name="description" content="'+esc('Read '+title+' on NewRawWorldManga. Chapter '+(c.number??'')+' with the latest manga release and page images.')+'"><meta property="og:type" content="article"><meta property="og:site_name" content="NewRawWorldManga"><meta property="og:title" content="'+esc(title)+' | NewRawWorldManga"><meta property="og:description" content="'+esc('Read '+title+' on NewRawWorldManga. Chapter '+(c.number??'')+' with the latest manga release and page images.')+'"><meta property="og:url" content="'+canonical+'">'+(firstImage?'<meta property="og:image" content="'+esc(firstImage)+'">':'')+'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:title,description:'Read '+title+' on NewRawWorldManga.',url:canonical,image:firstImage?[firstImage]:undefined,datePublished:c.createdAt||undefined,dateModified:c.updatedAt||c.createdAt||undefined,mainEntityOfPage:{'@type':'WebPage','@id':canonical},publisher:{'@type':'Organization',name:'NewRawWorldManga',url:'https://newrawworldmanga.github.io/'}})+'</script><style>*{box-sizing:border-box}body{margin:0;background:#07080b;color:#f5f5f7;font-family:Arial,system-ui,sans-serif}.bar{padding:14px 5%;border-bottom:1px solid #222733;background:#0c0e13}.bar a{color:#b7bdc9;text-decoration:none}.copy{max-width:1000px;margin:auto;padding:30px 5% 18px}.copy h1{margin:0 0 10px;line-height:1.25}.copy p{color:#aeb6c4;line-height:1.7}.reader{max-width:1000px;margin:auto}.page{display:block;width:100%;height:auto;margin:0 auto}.ad-slot{display:flex;align-items:center;justify-content:center;min-height:100px;margin:0 auto 14px;max-width:1000px;border:1px dashed #354052;background:#0c1018;color:#8793a6;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.coming{margin:50px 5%;padding:30px;border:1px solid #2d3a4d;border-radius:16px;text-align:center}.related{max-width:900px;margin:30px auto 70px;padding:24px 5%;color:#aeb6c4}</style><script src="/analytics.js"></script></head><body><header class="bar"><a href="/">← NewRawWorldManga</a></header><main id="reader" class="reader"><section class="copy"><h1>'+esc(title)+'</h1><p>Read '+esc(title)+' on NewRawWorldManga. Chapter '+esc(c.number??'')+'.</p></section><div class="reader">'+body+'</div></main><script src="/ads-system.js?v=13" defer></script></body></html>';
+  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="canonical" href="'+canonical+'"><title>'+esc(title)+' | RawWorldManga</title><meta name="description" content="'+esc('Read '+title+' on RawWorldManga. Chapter '+(c.number??'')+' with the latest manga release and page images.')+'"><meta property="og:type" content="article"><meta property="og:site_name" content="RawWorldManga"><meta property="og:title" content="'+esc(title)+' | RawWorldManga"><meta property="og:description" content="'+esc('Read '+title+' on RawWorldManga. Chapter '+(c.number??'')+' with the latest manga release and page images.')+'"><meta property="og:url" content="'+canonical+'">'+(firstImage?'<meta property="og:image" content="'+esc(firstImage)+'">':'')+'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:title,description:'Read '+title+' on RawWorldManga.',url:canonical,image:firstImage?[firstImage]:undefined,datePublished:c.createdAt||undefined,dateModified:c.updatedAt||c.createdAt||undefined,mainEntityOfPage:{'@type':'WebPage','@id':canonical},publisher:{'@type':'Organization',name:'RawWorldManga',url:'https://rawworldmanga.github.io/'}})+'</script><style>*{box-sizing:border-box}body{margin:0;background:#07080b;color:#f5f5f7;font-family:Arial,system-ui,sans-serif}.bar{padding:14px 5%;border-bottom:1px solid #222733;background:#0c0e13}.bar a{color:#b7bdc9;text-decoration:none}.copy{max-width:1000px;margin:auto;padding:30px 5% 18px}.copy h1{margin:0 0 10px;line-height:1.25}.copy p{color:#aeb6c4;line-height:1.7}.reader{max-width:1000px;margin:auto}.page{display:block;width:100%;height:auto;margin:0 auto}.ad-slot{display:flex;align-items:center;justify-content:center;min-height:100px;margin:0 auto 14px;max-width:1000px;border:1px dashed #354052;background:#0c1018;color:#8793a6;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.coming{margin:50px 5%;padding:30px;border:1px solid #2d3a4d;border-radius:16px;text-align:center}.related{max-width:900px;margin:30px auto 70px;padding:24px 5%;color:#aeb6c4}</style><script src="/analytics.js"></script></head><body><header class="bar"><a href="/">← RawWorldManga</a></header><main id="reader" class="reader"><section class="copy"><h1>'+esc(title)+'</h1><p>Read '+esc(title)+' on RawWorldManga. Chapter '+esc(c.number??'')+'.</p></section><div class="reader">'+body+'</div></main><script src="/ads-system.js?v=13" defer></script></body></html>';
   const dir=path.join(root,'chapters',slug);
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,'index.html'),html);
 }
 
 const fixed=[
-  'https://newrawworldmanga.github.io/',
-  'https://newrawworldmanga.github.io/latest-chapters.html',
-  'https://newrawworldmanga.github.io/manga.html',
-  'https://newrawworldmanga.github.io/country.html',
-  'https://newrawworldmanga.github.io/japan-blog.html',
-  'https://newrawworldmanga.github.io/blog.html'
+  'https://rawworldmanga.github.io/',
+  'https://rawworldmanga.github.io/latest-chapters.html',
+  'https://rawworldmanga.github.io/manga.html',
+  'https://rawworldmanga.github.io/country.html',
+  'https://rawworldmanga.github.io/japan-blog.html',
+  'https://rawworldmanga.github.io/blog.html'
 ];
 const today=new Date().toISOString().slice(0,10);
 const urls=fixed.map(u=>'<url><loc>'+u+'</loc></url>');
 for(const c of chapters){
   const slug=String(c.slug).trim();
-  urls.push('<url><loc>https://newrawworldmanga.github.io/chapter.html?slug='+encodeURIComponent(slug)+'</loc><lastmod>'+today+'</lastmod></url>');
+  urls.push('<url><loc>https://rawworldmanga.github.io/chapter.html?slug='+encodeURIComponent(slug)+'</loc><lastmod>'+today+'</lastmod></url>');
 }
 fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  '+urls.join('\n  ')+'\n</urlset>\n');
 
