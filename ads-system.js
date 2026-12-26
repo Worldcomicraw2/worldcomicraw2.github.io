@@ -1,4 +1,4 @@
-/* NewRawWorldManga Ads System — merged section-based placement engine.
+/* RawWorldManga Ads System — merged section-based placement engine.
  * Compatible with source-style independent slots. Only safe image + destination creatives render.
  * Arbitrary third-party JavaScript / HTML ad snippets are deliberately never executed.
  */
