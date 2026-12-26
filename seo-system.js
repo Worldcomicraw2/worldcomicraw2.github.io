@@ -32,43 +32,9 @@
     const params=new URLSearchParams(location.search);
     const slug=params.get('slug');
 
-    if(path==='/chapter.html'||path==='/chapter'){
-      if(!slug) return;
-      const [content,manual]=await Promise.all([
-        fetch('/data/content.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
-        fetch('/data/manual-chapters.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))
-      ]);
-      const rows=[...(content.chapters||[]),...(manual.chapters||[])];
-      const c=rows.find(x=>String(x.slug||'')===String(slug));
-      if(!c) return;
-      const title=String(c.title||c.name||'Manga Chapter Raw').trim();
-      const series=String(c.mangaTitle||c.manga||c.series||c.mangaId||'Manga').trim();
-      const number=c.number!=null?String(c.number):'';
-      const seoTitle=(title+' | RawWorldManga').slice(0,70);
-      const desc=(number?series+' chapter '+number+' raw release. ':'')+'Read '+title+' on RawWorldManga.';
-      const url=base+'/chapter.html?slug='+encodeURIComponent(slug);
-      document.title=seoTitle;
-      upsert('meta[name="description"]',{name:'description',content:desc.slice(0,155)});
-      upsert('meta[property="og:title"]',{'property':'og:title',content:seoTitle});
-      upsert('meta[property="og:description"]',{'property':'og:description',content:desc.slice(0,200)});
-      upsert('meta[property="og:url"]',{'property':'og:url',content:url});
-      upsert('meta[name="twitter:title"]',{name:'twitter:title',content:seoTitle});
-      upsert('meta[name="twitter:description"]',{name:'twitter:description',content:desc.slice(0,200)});
-      canonical(url);
-      jsonLd({
-        '@context':'https://schema.org',
-        '@type':'Article',
-        headline:title,
-        name:title,
-        description:desc.slice(0,200),
-        url:url,
-        mainEntityOfPage:{'@type':'WebPage','@id':url},
-        isPartOf:{'@type':'WebSite',name:'RawWorldManga',url:base+'/'},
-        about:{'@type':'Thing',name:series},
-        keywords:[series,'manga raw','manga chapter','chapter '+number].filter(Boolean).join(', ')
-      });
-      return;
-    }
+    // The legacy chapter reader owns its metadata and canonical URL.
+    // Generated /chapters/ pages already contain complete server-readable metadata.
+    if(path==='/chapter.html'||path==='/chapter'||path.startsWith('/chapters/')) return;
 
     if(path==='/'){
       document.title='RawWorldManga — Latest Manga Chapters & Raw Releases';
