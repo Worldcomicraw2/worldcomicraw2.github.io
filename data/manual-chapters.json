@@ -1653,6 +1653,61 @@
       ],
       "createdAt": "2026-12-13T09:09:27.623Z",
       "updatedAt": "2026-12-13T09:13:19.536Z"
+    },
+    {
+      "id": "manual-1798317900191",
+      "mangaId": "kagurabachi-jp",
+      "number": 144,
+      "title": "カグラバチ raw ( Kagurabachi raw ) 第144話 | JAP",
+      "slug": "Kagurabachi-jp-raw-144",
+      "country": "JP",
+      "pages": [],
+      "createdAt": "2026-12-26T20:45:00.191Z",
+      "updatedAt": "2026-12-26T20:45:00.191Z"
+    },
+    {
+      "id": "manual-1798317900192",
+      "mangaId": "blue-lock",
+      "number": 373,
+      "title": "ブルーロック raw ( Blue Lock raw ) 第373話 | JAP",
+      "slug": "blue-lock-raw-373",
+      "country": "JP",
+      "pages": [],
+      "createdAt": "2026-12-26T20:45:00.191Z",
+      "updatedAt": "2026-12-26T20:45:00.191Z"
+    },
+    {
+      "id": "manual-1798317900193",
+      "mangaId": "mokushiroku-no-yonkishi",
+      "number": 266,
+      "title": "黙示録の四騎士 raw ( Four Knights of the Apocalypse raw ) 第266話 | JAP",
+      "slug": "mokushiroku-no-yonkishi-raw-266",
+      "country": "JP",
+      "pages": [],
+      "createdAt": "2026-12-26T20:45:00.191Z",
+      "updatedAt": "2026-12-26T20:45:00.191Z"
+    },
+    {
+      "id": "manual-1798317900194",
+      "mangaId": "kingdo-raw",
+      "number": 899,
+      "title": "キングダム raw - Kingdom Raw 第899話 | JAP",
+      "slug": "kingdo-raw-raw-899",
+      "country": "JP",
+      "pages": [],
+      "createdAt": "2026-12-26T20:45:00.191Z",
+      "updatedAt": "2026-12-26T20:45:00.191Z"
+    },
+    {
+      "id": "manual-1798317900195",
+      "mangaId": "one-piece",
+      "number": 1203,
+      "title": "ワンピース raw ( One Piece raw ) 第1203話 | JAP",
+      "slug": "one-piece-raw-1203",
+      "country": "JP",
+      "pages": [],
+      "createdAt": "2026-12-26T20:45:00.191Z",
+      "updatedAt": "2026-12-26T20:45:00.191Z"
     }
   ]
 }
