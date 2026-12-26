@@ -1,49 +1,216 @@
-/* RawWorldManga Ads System — merged section-based placement engine.
- * Compatible with source-style independent slots. Only safe image + destination creatives render.
- * Arbitrary third-party JavaScript / HTML ad snippets are deliberately never executed.
- */
-(() => {
+/* RawWorldManga Ads System — isolated banner slots + single-load social-bar scripts. */
+(function () {
   'use strict';
-  if (window.__NRM_ADS_SYSTEM_V2__) return;
-  window.__NRM_ADS_SYSTEM_V2__ = true;
-  const CONFIG='/data/ads-config.json';
-  const hideOldPlaceholders=()=>{if(document.getElementById('nrm-hide-empty-ad-slots'))return;const s=document.createElement('style');s.id='nrm-hide-empty-ad-slots';s.textContent='.ad-slot{display:none!important}';document.head.appendChild(s)};
-  let cfg=null, queued=false;
-  const validUrl=(v)=>{try{const u=new URL(String(v||''),location.href);return u.protocol==='https:'||u.protocol==='http:'}catch(_){return false}};
-  const root=()=>document.querySelector('#reader,.reader,.pages,main')||document.body;
-  const make=(a)=>{
-    const box=document.createElement('aside');box.className='nrm-ad-slot';box.setAttribute('aria-label','Advertisement');
-    const link=document.createElement('a');link.href=a.clickUrl;link.target='_blank';link.rel='sponsored noopener noreferrer';link.style.cssText='display:block;text-align:center;margin:18px auto;max-width:100%';
-    const img=document.createElement('img');img.src=a.imageUrl;img.alt=a.alt||'Advertisement';img.loading='lazy';img.decoding='async';
-    img.style.cssText='display:block;width:auto;max-width:100%;height:auto;max-height:'+Math.max(60,Math.min(600,Number(a.maxHeight)||280))+'px;margin:auto';
-    link.appendChild(img);box.appendChild(link);return box;
-  };
-  const list=()=> {
-    const rows=[...(Array.isArray(cfg?.sections)?cfg.sections:[]),...(Array.isArray(cfg?.ads)?cfg.ads:[])];
-    return rows.filter(a=>a&&a.enabled===true&&validUrl(a.imageUrl)&&validUrl(a.clickUrl)&&a.imageUrl&&a.clickUrl);
-  };
-  function apply(){
-    if(!cfg||cfg.enabled===false)return;
-    hideOldPlaceholders();
-    const r=root();if(!r)return;
-    const rows=list(),imgs=Array.from(r.querySelectorAll('img.page,.page img,img.chapter-page'));
-    rows.forEach((a,i)=>{
-      const p=String(a.placement||'between').toLowerCase(),id=String(a.id||('ad-'+i));
-      if(r.querySelector('[data-nrm-ad-id="'+CSS.escape(id)+'"]'))return;
-      const box=make(a);box.dataset.nrmAdId=id;
-      if(p==='start'){r.insertBefore(box,r.firstChild);return}
-      if(p==='end'){r.appendChild(box);return}
-      if(p==='between'){
-        const after=Math.max(1,Math.min(100,Number(a.afterImage||a.between)||Number(cfg.insertEvery)||5));
-        const repeat=Math.max(1,Math.min(20,Number(a.repeat)||1));
-        const targets=[];
-        for(let n=after;n<=imgs.length&&targets.length<repeat;n+=Math.max(1,Number(a.every)||after))targets.push(imgs[n-1]);
-        if(targets.length){targets.forEach((img,j)=>{const el=j===0?box:make(a);el.dataset.nrmAdId=j===0?id:(id+'-'+j);if(img?.parentNode)img.parentNode.insertBefore(el,img.nextSibling)})}
+  if (window.__mangaAtlasAdsSystemLoaded) return;
+  window.__mangaAtlasAdsSystemLoaded = true;
+  if (/^\/admin(?:\/|$)/.test(location.pathname)) return;
+  // Remove obsolete empty reader placeholders without changing the reader itself.
+  var style = document.createElement('style');
+  style.textContent = '.ad-slot{display:none!important}';
+  document.head.appendChild(style);
+  // Never expose an authenticated admin tab to third-party ad scripts.
+  try { if (sessionStorage.getItem('rawworldmanga_github_token')) return; }
+  catch (_) { return; }
+
+  var socialLoaded = Object.create(null);
+  var cfgUrl = '/data/ads-config.json?v=' + Date.now();
+
+  function loadPageScripts(scripts) {
+    scripts.forEach(function (old) {
+      var src = old.getAttribute('src');
+      if (!src) return;
+      var url;
+      try { url = new URL(src, location.href); } catch (_) { return; }
+      if (url.protocol !== 'https:') return;
+      var key = url.href;
+      if (socialLoaded[key]) return;
+      socialLoaded[key] = true;
+      var script = document.createElement('script');
+      Array.prototype.forEach.call(old.attributes, function (a) {
+        if (/^(data-[a-z0-9_-]+|async|defer|crossorigin|referrerpolicy|integrity|type)$/i.test(a.name)) {
+          script.setAttribute(a.name, a.value);
+        }
+      });
+      script.async = true;
+      script.src = url.href;
+      script.onerror = function () {
+        console.warn('[Ads] Provider script failed to load:', url.hostname);
+        script.remove();
+      };
+      (document.head || document.documentElement).appendChild(script);
+    });
+  }
+
+  function makeBannerSlot(section) {
+    var box = document.createElement('div');
+    box.className = 'manga-atlas-ad-slot';
+    box.dataset.maAdSection = String(section.id);
+    box.style.cssText = 'width:100%;min-height:90px;margin:20px auto;padding:8px 0;display:flex;justify-content:center;align-items:center;clear:both;overflow:visible;position:relative;z-index:1;';
+    var frame = document.createElement('iframe');
+    frame.title = 'Advertisement';
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.style.cssText = 'display:block;width:100%;max-width:100%;height:320px;border:0;overflow:hidden;background:transparent;';
+    frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-popups');
+    var safeCode = String(section.code || '');
+    frame.srcdoc = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;width:100%;min-height:90px;overflow:hidden;background:transparent}body{display:flex;justify-content:center;align-items:flex-start}</style></head><body>' + safeCode + '</body></html>';
+    box.appendChild(frame);
+    return box;
+  }
+
+  function root() {
+    return document.querySelector('#reader') || document.querySelector('.reader') || document.querySelector('.pages') || document.querySelector('main') || document.querySelector('article') || document.body;
+  }
+
+  function placeBanner(section) {
+    var id = String(section.id || '');
+    if (!id || document.querySelector('[data-ma-ad-section="' + CSS.escape(id) + '"]')) return;
+    var r = root();
+    if (!r) return;
+    if (r.id === 'reader' && !r.querySelector('.chapter-copy, .copy, img.page')) return;
+    var p = String(section.placement || 'start').toLowerCase();
+    var box = makeBannerSlot(section);
+
+    if (p === 'between') {
+      var pages = document.querySelector('.pages') || document.querySelector('.reader');
+      var imgs = pages ? Array.prototype.slice.call(pages.querySelectorAll('img.page')) : [];
+      var n = parseInt(section.afterImage != null ? section.afterImage : section.between, 10);
+      if (!Number.isFinite(n) || n < 1) n = 1;
+      if (imgs.length) {
+        imgs[Math.min(n, imgs.length) - 1].parentNode.insertBefore(box, imgs[Math.min(n, imgs.length) - 1].nextSibling);
+        return;
+      }
+      var list = document.querySelector('.ma-home-list, .home-list');
+      var links = list ? Array.prototype.slice.call(list.querySelectorAll(':scope > a')) : [];
+      if (links.length) links[Math.min(n, links.length) - 1].parentNode.insertBefore(box, links[Math.min(n, links.length) - 1].nextSibling);
+      return;
+    }
+
+    var reader = document.querySelector('#reader') || document.querySelector('.reader');
+    if (reader && r === reader) {
+      if (p === 'end') {
+        var related = reader.querySelector('.related');
+        if (related) reader.insertBefore(box, related);
+        else reader.appendChild(box);
+      } else {
+        var copy = reader.querySelector('.chapter-copy, .copy');
+        if (copy && copy.nextSibling) reader.insertBefore(box, copy.nextSibling);
+        else if (copy) reader.appendChild(box);
+        else reader.insertBefore(box, reader.firstChild);
+      }
+    } else if (p === 'end') {
+      if (r.parentNode) r.parentNode.insertBefore(box, r.nextSibling);
+      else r.appendChild(box);
+    } else {
+      if (r.parentNode) r.parentNode.insertBefore(box, r);
+      else r.insertBefore(box, r.firstChild);
+    }
+  }
+
+  function prepareSections(sections) {
+    var parser = new DOMParser();
+    return sections.map(function (section) {
+      var doc = parser.parseFromString(String(section.code || ''), 'text/html');
+      var scripts = Array.prototype.slice.call(doc.querySelectorAll('script'));
+      var scriptOnly = scripts.length > 0 && scripts.every(function (script) { return !!script.getAttribute('src'); }) && Array.prototype.every.call(doc.body.childNodes, function (node) {
+        return node.nodeType === 3 ? !node.textContent.trim() : node.nodeType === 1 && node.tagName === 'SCRIPT';
+      });
+      return {
+        section: section,
+        scripts: scripts,
+        scriptOnly: scriptOnly
+      };
+    });
+  }
+
+  function install(prepared) {
+    prepared.forEach(function (item) {
+      try {
+        if (item.scriptOnly) {
+          loadPageScripts(item.scripts);
+          return; // Script-only provider tags must run in the top-level page context.
+        }
+        placeBanner(item.section);
+      } catch (e) {
+        console.warn('[Ads] placement failed: ' + item.section.id, e);
       }
     });
   }
-  function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;apply()})}
-  fetch(CONFIG+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Ads config HTTP '+r.status);return r.json()})
-    .then(data=>{cfg=data;apply();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});})
-    .catch(e=>console.warn('[NRM Ads]',e.message));
+
+  function initPopunder(pop) {
+    if (!/^\/(?:$|index\.html$|chapter(?:\.html)?$|chapters\/)/.test(location.pathname)) return;
+    if (!pop || !pop.enabled || !String(pop.code || '').trim()) return;
+    // Separate from existing ad placements; provider controls its own popup/user-gesture rules.
+    var cohortKey = 'ma_popunder_cohort_v1';
+    var lastKey = 'ma_popunder_last_v1';
+    var cohort;
+    try {
+      cohort = localStorage.getItem(cohortKey);
+      if (cohort !== 'eligible' && cohort !== 'skip') {
+        cohort = Math.floor(Math.random() * 3) === 0 ? 'eligible' : 'skip';
+        localStorage.setItem(cohortKey, cohort);
+      }
+      if (cohort !== 'eligible') return;
+      var last = Number(localStorage.getItem(lastKey) || 0);
+      if (Date.now() - last < 24 * 60 * 60 * 1000) return;
+      localStorage.setItem(lastKey, String(Date.now()));
+    } catch (e) {
+      if (window.__maPopunderAttempted) return;
+      window.__maPopunderAttempted = true;
+      if (Math.floor(Math.random() * 3) !== 0) return;
+    }
+    var doc = new DOMParser().parseFromString(String(pop.code), 'text/html');
+    var source = doc.querySelector('script[src]');
+    var src = source && source.getAttribute('src');
+    if (!src) return;
+    try {
+      var parsed = new URL(src, location.href);
+      if (parsed.protocol !== 'https:' || parsed.hostname !== 'abscloud.org') return;
+      src = parsed.href;
+    } catch (e) { return; }
+    var delay = Math.max(5, Math.min(60, Number(pop.delaySeconds) || 5));
+    window.setTimeout(function () {
+      if (document.visibilityState === 'hidden') return;
+      if (document.querySelector('script[data-ma-popunder-loaded="1"]')) return;
+      var script = document.createElement('script');
+      script.async = true;
+      script.setAttribute('data-cfasync', 'false');
+      script.setAttribute('data-ma-popunder-loaded', '1');
+      script.src = src;
+      (document.head || document.documentElement).appendChild(script);
+    }, delay * 1000);
+  }
+
+  fetch(cfgUrl, { cache: 'no-store' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function (cfg) {
+      initPopunder(cfg && cfg.popunder);
+      var sections = Array.isArray(cfg && cfg.sections) ? cfg.sections.filter(function (s) {
+        return s && s.enabled && String(s.code || '').trim();
+      }) : [];
+      // Parse each configured section once; repeated DOM scans reuse this metadata.
+      var prepared = prepareSections(sections);
+      function run() { install(prepared); }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
+      else run();
+      var observerTimer = null;
+      if (!prepared.some(function (item) { return !item.scriptOnly; })) return;
+      var observer = new MutationObserver(function () {
+        if (observerTimer) clearTimeout(observerTimer);
+        observerTimer = setTimeout(function () {
+          observerTimer = null;
+          run();
+        }, 100);
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+      var tries = 0;
+      var timer = setInterval(function () {
+        run();
+        if (++tries >= 50) clearInterval(timer);
+      }, 300);
+    })
+    .catch(function (error) { console.error('[Ads] config load failed', error); });
 })();

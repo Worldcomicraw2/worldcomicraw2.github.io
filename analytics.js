@@ -17,9 +17,9 @@
     var s=document.createElement('script');s.src='/seo-system.js?v=1';s.async=true;s.setAttribute('data-manga-atlas-seo','true');document.head.appendChild(s);
   }
   function loadAdsSystem(){
-    if(location.pathname.indexOf('/admin')===0)return;
-    if(document.querySelector('script[data-site-promotions]'))return;
-    var s=document.createElement('script');s.src='/site-promotions.js?v=1';s.async=false;s.setAttribute('data-manga-atlas-ads','true');document.head.appendChild(s);
+    if(/^\/admin(?:\/|$)/.test(location.pathname)||location.pathname==='/404.html')return;
+    if(document.querySelector('script[src*="ads-system.js"]'))return;
+    var s=document.createElement('script');s.src='/ads-system.js?v=17';s.async=true;document.head.appendChild(s);
   }
   function boot(){loadSeoSystem();loadAdsSystem();pageView();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();

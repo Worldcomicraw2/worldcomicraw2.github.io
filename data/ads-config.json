@@ -1,478 +1,1078 @@
 {
   "version": 2,
-  "enabled": true,
-  "insertEvery": 5,
   "sections": [
     {
-      "id": "ad-1-start",
-      "name": "Code 01 — Start",
+      "id": "ad-1",
+      "name": "Ad Section 1",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
       "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 01 — Start",
-      "maxHeight": 280
+      "between": "2",
+      "afterImage": "16",
+      "migratedFrom": "ad-1-start"
     },
     {
-      "id": "ad-2-start",
-      "name": "Code 02 — Start",
+      "id": "ad-2",
+      "name": "Ad Section 2",
       "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 02 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-3-start",
-      "name": "Code 03 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 03 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-4-start",
-      "name": "Code 04 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 04 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-5-start",
-      "name": "Code 05 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 05 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-6-start",
-      "name": "Code 06 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 06 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-7-start",
-      "name": "Code 07 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 07 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-8-start",
-      "name": "Code 08 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 08 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-9-start",
-      "name": "Code 09 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 09 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-10-start",
-      "name": "Code 10 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 10 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-11-start",
-      "name": "Code 11 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 11 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-12-start",
-      "name": "Code 12 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 12 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-13-start",
-      "name": "Code 13 — Start",
-      "enabled": false,
-      "placement": "start",
-      "afterImage": 5,
-      "repeat": 1,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 13 — Start",
-      "maxHeight": 280
-    },
-    {
-      "id": "ad-1-middle",
-      "name": "Code 01 — Between Images",
-      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 01 — Between Images",
-      "maxHeight": 280
+      "between": "2",
+      "afterImage": "2",
+      "migratedFrom": "ad-2-start"
     },
     {
-      "id": "ad-2-middle",
-      "name": "Code 02 — Between Images",
+      "id": "ad-3",
+      "name": "Ad Section 3",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 02 — Between Images",
-      "maxHeight": 280
+      "between": "4",
+      "afterImage": "4",
+      "migratedFrom": "ad-3-start"
     },
     {
-      "id": "ad-3-middle",
-      "name": "Code 03 — Between Images",
+      "id": "ad-4",
+      "name": "Ad Section 4",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 03 — Between Images",
-      "maxHeight": 280
+      "between": "6",
+      "afterImage": "6",
+      "migratedFrom": "ad-4-start"
     },
     {
-      "id": "ad-4-middle",
-      "name": "Code 04 — Between Images",
+      "id": "ad-5",
+      "name": "Ad Section 5",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 04 — Between Images",
-      "maxHeight": 280
+      "between": "8",
+      "afterImage": "8",
+      "migratedFrom": "ad-5-start"
     },
     {
-      "id": "ad-5-middle",
-      "name": "Code 05 — Between Images",
+      "id": "ad-6",
+      "name": "Ad Section 6",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 05 — Between Images",
-      "maxHeight": 280
+      "between": "10",
+      "afterImage": "10",
+      "migratedFrom": "ad-6-start"
     },
     {
-      "id": "ad-6-middle",
-      "name": "Code 06 — Between Images",
+      "id": "ad-7",
+      "name": "Ad Section 7",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 06 — Between Images",
-      "maxHeight": 280
+      "between": "12",
+      "afterImage": "12",
+      "migratedFrom": "ad-7-start"
     },
     {
-      "id": "ad-7-middle",
-      "name": "Code 07 — Between Images",
+      "id": "ad-8",
+      "name": "Ad Section 8",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 07 — Between Images",
-      "maxHeight": 280
+      "between": "14",
+      "afterImage": "14",
+      "migratedFrom": "ad-8-start"
     },
     {
-      "id": "ad-8-middle",
-      "name": "Code 08 — Between Images",
+      "id": "ad-9",
+      "name": "Ad Section 9",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 08 — Between Images",
-      "maxHeight": 280
+      "between": "16",
+      "afterImage": "16",
+      "migratedFrom": "ad-9-start"
     },
     {
-      "id": "ad-9-middle",
-      "name": "Code 09 — Between Images",
+      "id": "ad-10",
+      "name": "Ad Section 10",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 09 — Between Images",
-      "maxHeight": 280
+      "between": "18",
+      "afterImage": "18",
+      "migratedFrom": "ad-10-start"
     },
     {
-      "id": "ad-10-middle",
-      "name": "Code 10 — Between Images",
+      "id": "ad-11",
+      "name": "Ad Section 11",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 10 — Between Images",
-      "maxHeight": 280
+      "between": "20",
+      "afterImage": "20",
+      "migratedFrom": "ad-11-start"
     },
     {
-      "id": "ad-11-middle",
-      "name": "Code 11 — Between Images",
+      "id": "social-12",
+      "name": "Social Bar Section 12",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 11 — Between Images",
-      "maxHeight": 280
+      "between": "12",
+      "afterImage": "12",
+      "migratedFrom": "ad-12-start"
     },
     {
-      "id": "ad-12-middle",
-      "name": "Code 12 — Between Images",
+      "id": "social-13",
+      "name": "Social Bar Section 13",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 12 — Between Images",
-      "maxHeight": 280
+      "between": "13",
+      "afterImage": "13",
+      "migratedFrom": "ad-13-start"
     },
     {
-      "id": "ad-13-middle",
-      "name": "Code 13 — Between Images",
+      "id": "social-14",
+      "name": "Social Bar Section 14",
       "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
       "placement": "between",
-      "afterImage": 5,
-      "repeat": 2,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 13 — Between Images",
-      "maxHeight": 280
+      "between": "14",
+      "afterImage": "14",
+      "migratedFrom": "ad-1-middle"
     },
     {
-      "id": "ad-1-end",
-      "name": "Code 01 — End",
+      "id": "social-15",
+      "name": "Social Bar Section 15",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 01 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
+      "placement": "between",
+      "between": "15",
+      "afterImage": "15",
+      "migratedFrom": "ad-2-middle"
     },
     {
-      "id": "ad-2-end",
-      "name": "Code 02 — End",
+      "id": "social-16",
+      "name": "Social Bar Section 16",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 02 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
+      "placement": "between",
+      "between": "16",
+      "afterImage": "16",
+      "migratedFrom": "ad-3-middle"
     },
     {
-      "id": "ad-3-end",
-      "name": "Code 03 — End",
+      "id": "social-17",
+      "name": "Social Bar Section 17",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 03 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
+      "placement": "between",
+      "between": "17",
+      "afterImage": "17",
+      "migratedFrom": "ad-4-middle"
     },
     {
-      "id": "ad-4-end",
-      "name": "Code 04 — End",
+      "id": "social-18",
+      "name": "Social Bar Section 18",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 04 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
+      "placement": "between",
+      "between": "18",
+      "afterImage": "18",
+      "migratedFrom": "ad-5-middle"
     },
     {
-      "id": "ad-5-end",
-      "name": "Code 05 — End",
+      "id": "social-19",
+      "name": "Social Bar Section 19",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 05 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
+      "placement": "between",
+      "between": "19",
+      "afterImage": "19",
+      "migratedFrom": "ad-6-middle"
     },
     {
-      "id": "ad-6-end",
-      "name": "Code 06 — End",
+      "id": "social-20",
+      "name": "Social Bar Section 20",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 06 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
+      "placement": "between",
+      "between": "20",
+      "afterImage": "20",
+      "migratedFrom": "ad-7-middle"
     },
     {
-      "id": "ad-7-end",
-      "name": "Code 07 — End",
+      "id": "social-21",
+      "name": "Social Bar Section 21",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 07 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
+      "placement": "between",
+      "between": "21",
+      "afterImage": "21",
+      "migratedFrom": "ad-8-middle"
     },
     {
-      "id": "ad-8-end",
-      "name": "Code 08 — End",
+      "id": "social-22",
+      "name": "Social Bar Section 22",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 08 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
+      "placement": "between",
+      "between": "22",
+      "afterImage": "22",
+      "migratedFrom": "ad-9-middle"
     },
     {
-      "id": "ad-9-end",
-      "name": "Code 09 — End",
+      "id": "social-23",
+      "name": "Social Bar Section 23",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 09 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
+      "placement": "between",
+      "between": "23",
+      "afterImage": "23",
+      "migratedFrom": "ad-10-middle"
     },
     {
-      "id": "ad-10-end",
-      "name": "Code 10 — End",
+      "id": "social-24",
+      "name": "Social Bar Section 24",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 10 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
+      "placement": "between",
+      "between": "24",
+      "afterImage": "24",
+      "migratedFrom": "ad-11-middle"
     },
     {
-      "id": "ad-11-end",
-      "name": "Code 11 — End",
+      "id": "social-25",
+      "name": "Social Bar Section 25",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 11 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
+      "placement": "between",
+      "between": "25",
+      "afterImage": "25",
+      "migratedFrom": "ad-12-middle"
     },
     {
-      "id": "ad-12-end",
-      "name": "Code 12 — End",
+      "id": "social-26",
+      "name": "Social Bar Section 26",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 12 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
+      "placement": "between",
+      "between": "26",
+      "afterImage": "26",
+      "migratedFrom": "ad-13-middle"
     },
     {
-      "id": "ad-13-end",
-      "name": "Code 13 — End",
+      "id": "social-27",
+      "name": "Social Bar Section 27",
       "enabled": false,
-      "placement": "end",
-      "afterImage": 5,
-      "repeat": 3,
-      "imageUrl": "",
-      "clickUrl": "",
-      "alt": "Code 13 — End",
-      "maxHeight": 280
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
+      "placement": "between",
+      "between": "27",
+      "afterImage": "27",
+      "migratedFrom": "ad-1-end"
+    },
+    {
+      "id": "social-28",
+      "name": "Social Bar Section 28",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
+      "placement": "between",
+      "between": "28",
+      "afterImage": "28",
+      "migratedFrom": "ad-2-end"
+    },
+    {
+      "id": "social-29",
+      "name": "Social Bar Section 29",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
+      "placement": "between",
+      "between": "29",
+      "afterImage": "29",
+      "migratedFrom": "ad-3-end"
+    },
+    {
+      "id": "social-30",
+      "name": "Social Bar Section 30",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
+      "placement": "between",
+      "between": "30",
+      "afterImage": "30",
+      "migratedFrom": "ad-4-end"
+    },
+    {
+      "id": "social-31",
+      "name": "Social Bar Section 31",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
+      "placement": "between",
+      "between": "31",
+      "afterImage": "31",
+      "migratedFrom": "ad-5-end"
+    },
+    {
+      "id": "social-32",
+      "name": "Social Bar Section 32",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
+      "placement": "between",
+      "between": "32",
+      "afterImage": "32",
+      "migratedFrom": "ad-6-end"
+    },
+    {
+      "id": "social-33",
+      "name": "Social Bar Section 33",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
+      "placement": "between",
+      "between": "33",
+      "afterImage": "33",
+      "migratedFrom": "ad-7-end"
+    },
+    {
+      "id": "social-34",
+      "name": "Social Bar Section 34",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
+      "placement": "between",
+      "between": "34",
+      "afterImage": "34",
+      "migratedFrom": "ad-8-end"
+    },
+    {
+      "id": "social-35",
+      "name": "Social Bar Section 35",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
+      "placement": "between",
+      "between": "35",
+      "afterImage": "35",
+      "migratedFrom": "ad-9-end"
+    },
+    {
+      "id": "social-36",
+      "name": "Social Bar Section 36",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
+      "placement": "between",
+      "between": "36",
+      "afterImage": "36",
+      "migratedFrom": "ad-10-end"
+    },
+    {
+      "id": "social-37",
+      "name": "Social Bar Section 37",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
+      "placement": "between",
+      "between": "37",
+      "afterImage": "37",
+      "migratedFrom": "ad-11-end"
+    },
+    {
+      "id": "social-38",
+      "name": "Social Bar Section 38",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
+      "placement": "between",
+      "between": "38",
+      "afterImage": "38",
+      "migratedFrom": "ad-12-end"
+    },
+    {
+      "id": "social-39",
+      "name": "Social Bar Section 39",
+      "enabled": false,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
+      "placement": "between",
+      "between": "39",
+      "afterImage": "39",
+      "migratedFrom": "ad-13-end"
+    },
+    {
+      "id": "social-40",
+      "name": "Social Bar Section 40",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "40",
+      "afterImage": "40"
+    },
+    {
+      "id": "social-41",
+      "name": "Social Bar Section 41",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "41",
+      "afterImage": "41"
+    },
+    {
+      "id": "social-42",
+      "name": "Social Bar Section 42",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "42",
+      "afterImage": "42"
+    },
+    {
+      "id": "social-43",
+      "name": "Social Bar Section 43",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "43",
+      "afterImage": "43"
+    },
+    {
+      "id": "social-44",
+      "name": "Social Bar Section 44",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "44",
+      "afterImage": "44"
+    },
+    {
+      "id": "social-45",
+      "name": "Social Bar Section 45",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "45",
+      "afterImage": "45"
+    },
+    {
+      "id": "social-46",
+      "name": "Social Bar Section 46",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "46",
+      "afterImage": "46"
+    },
+    {
+      "id": "social-47",
+      "name": "Social Bar Section 47",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "47",
+      "afterImage": "47"
+    },
+    {
+      "id": "social-48",
+      "name": "Social Bar Section 48",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "48",
+      "afterImage": "48"
+    },
+    {
+      "id": "social-49",
+      "name": "Social Bar Section 49",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "49",
+      "afterImage": "49"
+    },
+    {
+      "id": "social-50",
+      "name": "Social Bar Section 50",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "50",
+      "afterImage": "50"
+    },
+    {
+      "id": "social-51",
+      "name": "Social Bar Section 51",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "51",
+      "afterImage": "51"
+    },
+    {
+      "id": "social-52",
+      "name": "Social Bar Section 52",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "52",
+      "afterImage": "52"
+    },
+    {
+      "id": "social-53",
+      "name": "Social Bar Section 53",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "53",
+      "afterImage": "53"
+    },
+    {
+      "id": "social-54",
+      "name": "Social Bar Section 54",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "54",
+      "afterImage": "54"
+    },
+    {
+      "id": "social-55",
+      "name": "Social Bar Section 55",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "55",
+      "afterImage": "55"
+    },
+    {
+      "id": "social-56",
+      "name": "Social Bar Section 56",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "56",
+      "afterImage": "56"
+    },
+    {
+      "id": "social-57",
+      "name": "Social Bar Section 57",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "57",
+      "afterImage": "57"
+    },
+    {
+      "id": "social-58",
+      "name": "Social Bar Section 58",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "58",
+      "afterImage": "58"
+    },
+    {
+      "id": "social-59",
+      "name": "Social Bar Section 59",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "59",
+      "afterImage": "59"
+    },
+    {
+      "id": "social-60",
+      "name": "Social Bar Section 60",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "60",
+      "afterImage": "60"
+    },
+    {
+      "id": "social-61",
+      "name": "Social Bar Section 61",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "61",
+      "afterImage": "61"
+    },
+    {
+      "id": "social-62",
+      "name": "Social Bar Section 62",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "62",
+      "afterImage": "62"
+    },
+    {
+      "id": "social-63",
+      "name": "Social Bar Section 63",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "63",
+      "afterImage": "63"
+    },
+    {
+      "id": "social-64",
+      "name": "Social Bar Section 64",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "64",
+      "afterImage": "64"
+    },
+    {
+      "id": "social-65",
+      "name": "Social Bar Section 65",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "65",
+      "afterImage": "65"
+    },
+    {
+      "id": "social-66",
+      "name": "Social Bar Section 66",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "66",
+      "afterImage": "66"
+    },
+    {
+      "id": "social-67",
+      "name": "Social Bar Section 67",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "67",
+      "afterImage": "67"
+    },
+    {
+      "id": "social-68",
+      "name": "Social Bar Section 68",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "68",
+      "afterImage": "68"
+    },
+    {
+      "id": "social-69",
+      "name": "Social Bar Section 69",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "69",
+      "afterImage": "69"
+    },
+    {
+      "id": "social-70",
+      "name": "Social Bar Section 70",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "70",
+      "afterImage": "70"
+    },
+    {
+      "id": "social-71",
+      "name": "Social Bar Section 71",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "71",
+      "afterImage": "71"
+    },
+    {
+      "id": "social-72",
+      "name": "Social Bar Section 72",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "72",
+      "afterImage": "72"
+    },
+    {
+      "id": "social-73",
+      "name": "Social Bar Section 73",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "73",
+      "afterImage": "73"
+    },
+    {
+      "id": "social-74",
+      "name": "Social Bar Section 74",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "74",
+      "afterImage": "74"
+    },
+    {
+      "id": "social-75",
+      "name": "Social Bar Section 75",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "75",
+      "afterImage": "75"
+    },
+    {
+      "id": "social-76",
+      "name": "Social Bar Section 76",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "76",
+      "afterImage": "76"
+    },
+    {
+      "id": "social-77",
+      "name": "Social Bar Section 77",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "77",
+      "afterImage": "77"
+    },
+    {
+      "id": "social-78",
+      "name": "Social Bar Section 78",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "78",
+      "afterImage": "78"
+    },
+    {
+      "id": "social-79",
+      "name": "Social Bar Section 79",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "79",
+      "afterImage": "79"
+    },
+    {
+      "id": "social-80",
+      "name": "Social Bar Section 80",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "80",
+      "afterImage": "80"
+    },
+    {
+      "id": "social-81",
+      "name": "Social Bar Section 81",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "81",
+      "afterImage": "81"
+    },
+    {
+      "id": "social-82",
+      "name": "Social Bar Section 82",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "82",
+      "afterImage": "82"
+    },
+    {
+      "id": "social-83",
+      "name": "Social Bar Section 83",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "83",
+      "afterImage": "83"
+    },
+    {
+      "id": "social-84",
+      "name": "Social Bar Section 84",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "84",
+      "afterImage": "84"
+    },
+    {
+      "id": "social-85",
+      "name": "Social Bar Section 85",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "85",
+      "afterImage": "85"
+    },
+    {
+      "id": "social-86",
+      "name": "Social Bar Section 86",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "86",
+      "afterImage": "86"
+    },
+    {
+      "id": "social-87",
+      "name": "Social Bar Section 87",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "87",
+      "afterImage": "87"
+    },
+    {
+      "id": "social-88",
+      "name": "Social Bar Section 88",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "88",
+      "afterImage": "88"
+    },
+    {
+      "id": "social-89",
+      "name": "Social Bar Section 89",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "89",
+      "afterImage": "89"
+    },
+    {
+      "id": "social-90",
+      "name": "Social Bar Section 90",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "90",
+      "afterImage": "90"
+    },
+    {
+      "id": "social-91",
+      "name": "Social Bar Section 91",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "91",
+      "afterImage": "91"
+    },
+    {
+      "id": "social-92",
+      "name": "Social Bar Section 92",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "92",
+      "afterImage": "92"
+    },
+    {
+      "id": "social-93",
+      "name": "Social Bar Section 93",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "93",
+      "afterImage": "93"
+    },
+    {
+      "id": "social-94",
+      "name": "Social Bar Section 94",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "94",
+      "afterImage": "94"
+    },
+    {
+      "id": "social-95",
+      "name": "Social Bar Section 95",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "95",
+      "afterImage": "95"
+    },
+    {
+      "id": "social-96",
+      "name": "Social Bar Section 96",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "96",
+      "afterImage": "96"
+    },
+    {
+      "id": "social-97",
+      "name": "Social Bar Section 97",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "97",
+      "afterImage": "97"
+    },
+    {
+      "id": "social-98",
+      "name": "Social Bar Section 98",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "98",
+      "afterImage": "98"
+    },
+    {
+      "id": "social-99",
+      "name": "Social Bar Section 99",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "99",
+      "afterImage": "99"
+    },
+    {
+      "id": "social-100",
+      "name": "Social Bar Section 100",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "100",
+      "afterImage": "100"
+    },
+    {
+      "id": "social-101",
+      "name": "Social Bar Section 101",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "101",
+      "afterImage": "101"
+    },
+    {
+      "id": "social-102",
+      "name": "Social Bar Section 102",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "102",
+      "afterImage": "102"
+    },
+    {
+      "id": "social-103",
+      "name": "Social Bar Section 103",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "103",
+      "afterImage": "103"
+    },
+    {
+      "id": "social-104",
+      "name": "Social Bar Section 104",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "104",
+      "afterImage": "104"
+    },
+    {
+      "id": "social-105",
+      "name": "Social Bar Section 105",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "105",
+      "afterImage": "105"
+    },
+    {
+      "id": "social-106",
+      "name": "Social Bar Section 106",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "106",
+      "afterImage": "106"
+    },
+    {
+      "id": "social-107",
+      "name": "Social Bar Section 107",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "107",
+      "afterImage": "107"
+    },
+    {
+      "id": "social-108",
+      "name": "Social Bar Section 108",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "108",
+      "afterImage": "108"
+    },
+    {
+      "id": "social-109",
+      "name": "Social Bar Section 109",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "109",
+      "afterImage": "109"
+    },
+    {
+      "id": "social-110",
+      "name": "Social Bar Section 110",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "110",
+      "afterImage": "110"
+    },
+    {
+      "id": "social-111",
+      "name": "Social Bar Section 111",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "between": "111",
+      "afterImage": "111"
+    },
+    {
+      "id": "ad-112",
+      "name": "New Ad Section 112 — UEUEE Zone 12471906",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "afterImage": "2",
+      "between": "2"
+    },
+    {
+      "id": "ad-113",
+      "name": "New Ad Section 113 — UEUEE Zone 12471906",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "afterImage": "4",
+      "between": "4"
+    },
+    {
+      "id": "ad-114",
+      "name": "New Ad Section 114 — UEUEE Zone 12471906",
+      "enabled": false,
+      "code": "",
+      "placement": "between",
+      "afterImage": "6",
+      "between": "6"
     }
   ],
-  "ads": [],
+  "popunder": {
+    "enabled": false,
+    "delaySeconds": 5,
+    "frequencyDenominator": 3,
+    "code": ""
+  },
   "legacyProviderCodes": [
     {
       "name": "Code 01 — Start",
@@ -786,13 +1386,5 @@
       "repeat": 3,
       "id": "ad-13-end"
     }
-  ],
-  "note": "All 39 legacy Adsterra provider snippets are retained in the admin code library as inactive references. Public runtime executes only configured image + destination URL creatives.",
-  "providerCodeLibrary": {
-    "provider": "Adsterra Social Bar",
-    "codeCount": 39,
-    "stored": true,
-    "executionEnabled": false,
-    "executionNote": "Provider snippets are retained as an inactive reference library. The public ads runtime does not execute third-party scripts."
-  }
+  ]
 }
