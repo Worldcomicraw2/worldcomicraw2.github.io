@@ -1,11 +1,11 @@
-/* NewRawWorldManga SEO metadata and structured-data layer. */
+/* RawWorldManga SEO metadata and structured-data layer. */
 (async()=>{
   if(location.pathname.startsWith('/admin')) return;
   if(document.documentElement.dataset.mangaAtlasSeo==='ready') return;
   document.documentElement.dataset.mangaAtlasSeo='ready';
 
   const esc=v=>String(v??'').replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m]));
-  const base='https://newrawworldmanga.github.io';
+  const base='https://rawworldmanga.github.io';
   const upsert=(selector,attrs)=>{
     let el=document.head.querySelector(selector);
     if(!el){el=document.createElement('meta');document.head.appendChild(el)}
@@ -44,8 +44,8 @@
       const title=String(c.title||c.name||'Manga Chapter Raw').trim();
       const series=String(c.mangaTitle||c.manga||c.series||c.mangaId||'Manga').trim();
       const number=c.number!=null?String(c.number):'';
-      const seoTitle=(title+' | NewRawWorldManga').slice(0,70);
-      const desc=(number?series+' chapter '+number+' raw release. ':'')+'Read '+title+' on NewRawWorldManga.';
+      const seoTitle=(title+' | RawWorldManga').slice(0,70);
+      const desc=(number?series+' chapter '+number+' raw release. ':'')+'Read '+title+' on RawWorldManga.';
       const url=base+'/chapter.html?slug='+encodeURIComponent(slug);
       document.title=seoTitle;
       upsert('meta[name="description"]',{name:'description',content:desc.slice(0,155)});
@@ -63,7 +63,7 @@
         description:desc.slice(0,200),
         url:url,
         mainEntityOfPage:{'@type':'WebPage','@id':url},
-        isPartOf:{'@type':'WebSite',name:'NewRawWorldManga',url:base+'/'},
+        isPartOf:{'@type':'WebSite',name:'RawWorldManga',url:base+'/'},
         about:{'@type':'Thing',name:series},
         keywords:[series,'manga raw','manga chapter','chapter '+number].filter(Boolean).join(', ')
       });
@@ -71,16 +71,16 @@
     }
 
     if(path==='/'){
-      document.title='NewRawWorldManga — Latest Manga Chapters & Raw Releases';
-      upsert('meta[name="description"]',{name:'description',content:'NewRawWorldManga — discover the latest manga chapters, raw releases and new chapter updates.'});
+      document.title='RawWorldManga — Latest Manga Chapters & Raw Releases';
+      upsert('meta[name="description"]',{name:'description',content:'RawWorldManga — discover the latest manga chapters, raw releases and new chapter updates.'});
       canonical(base+'/');
-      jsonLd({'@context':'https://schema.org','@type':'WebSite',name:'NewRawWorldManga',url:base+'/',description:'Latest manga chapters and raw releases on NewRawWorldManga.'});
+      jsonLd({'@context':'https://schema.org','@type':'WebSite',name:'RawWorldManga',url:base+'/',description:'Latest manga chapters and raw releases on RawWorldManga.'});
       return;
     }
 
     if(path==='/latest-chapters.html'){
       canonical(base+'/latest-chapters.html');
-      jsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Latest Manga Chapters & Raw Releases | NewRawWorldManga',url:base+'/latest-chapters.html',isPartOf:{'@type':'WebSite',name:'NewRawWorldManga',url:base+'/'}});
+      jsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Latest Manga Chapters & Raw Releases | RawWorldManga',url:base+'/latest-chapters.html',isPartOf:{'@type':'WebSite',name:'RawWorldManga',url:base+'/'}});
     }
-  }catch(e){console.warn('NewRawWorldManga SEO System unavailable',e)}
+  }catch(e){console.warn('RawWorldManga SEO System unavailable',e)}
 })();
