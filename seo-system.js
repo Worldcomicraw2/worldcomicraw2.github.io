@@ -1,11 +1,11 @@
-/* RawWorldManga SEO metadata and structured-data layer. */
+/* Worldcomicraw2 SEO metadata and structured-data layer. */
 (async()=>{
   if(location.pathname.startsWith('/admin')) return;
   if(document.documentElement.dataset.mangaAtlasSeo==='ready') return;
   document.documentElement.dataset.mangaAtlasSeo='ready';
 
   const esc=v=>String(v??'').replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m]));
-  const base='https://rawworldmanga.github.io';
+  const base='https://worldcomicraw2.github.io';
   const upsert=(selector,attrs)=>{
     let el=document.head.querySelector(selector);
     if(!el){el=document.createElement('meta');document.head.appendChild(el)}
@@ -37,16 +37,16 @@
     if(path==='/chapter.html'||path==='/chapter'||path.startsWith('/chapters/')) return;
 
     if(path==='/'){
-      document.title='RawWorldManga — Latest Manga Chapters & Raw Releases';
-      upsert('meta[name="description"]',{name:'description',content:'RawWorldManga — discover the latest manga chapters, raw releases and new chapter updates.'});
+      document.title='Worldcomicraw2 — Latest Manga Chapters & Raw Releases';
+      upsert('meta[name="description"]',{name:'description',content:'Worldcomicraw2 — discover the latest manga chapters, raw releases and new chapter updates.'});
       canonical(base+'/');
-      jsonLd({'@context':'https://schema.org','@type':'WebSite',name:'RawWorldManga',url:base+'/',description:'Latest manga chapters and raw releases on RawWorldManga.'});
+      jsonLd({'@context':'https://schema.org','@type':'WebSite',name:'Worldcomicraw2',url:base+'/',description:'Latest manga chapters and raw releases on Worldcomicraw2.'});
       return;
     }
 
     if(path==='/latest-chapters.html'){
       canonical(base+'/latest-chapters.html');
-      jsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Latest Manga Chapters & Raw Releases | RawWorldManga',url:base+'/latest-chapters.html',isPartOf:{'@type':'WebSite',name:'RawWorldManga',url:base+'/'}});
+      jsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Latest Manga Chapters & Raw Releases | Worldcomicraw2',url:base+'/latest-chapters.html',isPartOf:{'@type':'WebSite',name:'Worldcomicraw2',url:base+'/'}});
     }
-  }catch(e){console.warn('RawWorldManga SEO System unavailable',e)}
+  }catch(e){console.warn('Worldcomicraw2 SEO System unavailable',e)}
 })();

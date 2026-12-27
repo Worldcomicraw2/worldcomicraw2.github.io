@@ -1,4 +1,4 @@
-/* RawWorldManga Ads System — isolated banner slots + single-load social-bar scripts. */
+/* Worldcomicraw2 Ads System — isolated banner slots + single-load social-bar scripts. */
 (function () {
   'use strict';
   if (window.__mangaAtlasAdsSystemLoaded) return;
@@ -9,7 +9,7 @@
   style.textContent = '.ad-slot{display:none!important}';
   document.head.appendChild(style);
   // Never expose an authenticated admin tab to third-party ad scripts.
-  try { if (sessionStorage.getItem('rawworldmanga_github_token')) return; }
+  try { if (sessionStorage.getItem('worldcomicraw2_github_token')) return; }
   catch (_) { return; }
 
   var socialLoaded = Object.create(null);
